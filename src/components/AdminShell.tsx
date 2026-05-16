@@ -7,6 +7,7 @@ import {
   ShoppingBag,
   Truck
 } from "lucide-react";
+import {ShopifyLogo} from "@/components/ShopifyLogo";
 
 const navItems = [
   {label: "Home", icon: Home},
@@ -22,12 +23,7 @@ export function AdminShell({children}: {children: React.ReactNode}) {
   return (
     <div className="min-h-screen bg-shopify-bg text-shopify-text">
       <header className="fixed left-0 right-0 top-0 z-20 flex h-14 items-center border-b border-shopify-border bg-[#1A1A1A] px-5 text-white">
-        <div className="flex items-center gap-2 font-semibold">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#95BF47] text-sm text-[#173300]">
-            N
-          </div>
-          Northstar Studio
-        </div>
+        <ShopifyLogo className="text-white" showText />
         <div className="mx-auto hidden w-[460px] rounded-md bg-white/10 px-3 py-1.5 text-sm text-white/70 md:block">
           Search
         </div>

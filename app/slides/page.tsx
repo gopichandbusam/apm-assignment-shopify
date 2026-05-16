@@ -2,6 +2,7 @@
 
 import {useEffect, useMemo, useState} from "react";
 import Link from "next/link";
+import {ShopifyLogo} from "@/components/ShopifyLogo";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -87,9 +88,7 @@ export default function SlidesPage() {
       <div className="mx-auto flex h-screen max-w-[1440px] flex-col px-8 py-5">
         <header className="flex h-11 shrink-0 items-center justify-between border-b border-[#DADCE0] pb-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#95BF47] text-sm font-bold text-[#173300]">
-              S
-            </div>
+            <ShopifyLogo />
             <div>
               <div className="text-sm font-semibold">Shipping Strategy Preview</div>
               <div className="text-xs text-[#6D7175]">APM Assignment | Gopichand Busam</div>
