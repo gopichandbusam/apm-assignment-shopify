@@ -1,6 +1,7 @@
 "use client";
 
 import {useMemo, useState} from "react";
+import Link from "next/link";
 import {AlertTriangle, ArrowLeft, CheckCircle2, Info, Truck} from "lucide-react";
 import {AdminShell} from "@/components/AdminShell";
 import {AppliedSummary, UndoBanner} from "@/components/AppliedSummary";
@@ -134,82 +135,90 @@ export default function Home() {
   };
 
   return (
-    <AdminShell>
-      <ProgressSteps currentStep={step} onStepChange={setStep} />
-      <div className="mb-5 flex items-center justify-between gap-4">
-        <div>
-          <div className="text-sm text-shopify-secondary">Settings / Shipping and delivery</div>
-          <h1 className="mt-1 text-2xl font-semibold tracking-normal">
-            Shipping Strategy Preview
-          </h1>
+    <>
+      <AdminShell>
+        <ProgressSteps currentStep={step} onStepChange={setStep} />
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <div>
+            <div className="text-sm text-shopify-secondary">Settings / Shipping and delivery</div>
+            <h1 className="mt-1 text-2xl font-semibold tracking-normal">
+              Shipping Strategy Preview
+            </h1>
+          </div>
+          <StatusBadge tone="info">Prototype</StatusBadge>
         </div>
-        <StatusBadge tone="info">Prototype</StatusBadge>
-      </div>
 
-      {step === 1 ? (
-        <ScreenOne onStart={() => setStep(2)} />
-      ) : step === 2 ? (
-        <ScreenTwo
-          category={category}
-          confidence={confidence}
-          onAddPackage={() => setStep(3)}
-          onCategoryChange={handleCategoryChange}
-          onTemporary={() => {
-            setPackageConfirmed(false);
-            setStep(4);
-          }}
-        />
-      ) : step === 3 ? (
-        <ScreenThree
-          onBack={() => setStep(2)}
-          onConfirm={() => {
-            setPackageConfirmed(true);
-            setStep(4);
-          }}
-          onPackageChange={setPackageDetails}
-          onTemporary={() => {
-            setPackageConfirmed(false);
-            setStep(4);
-          }}
-          packageDetails={packageDetails}
-        />
-      ) : step === 4 ? (
-        <ScreenFour
-          category={category}
-          confidence={confidence}
-          heavyWarning={heavyWarning}
-          onBack={() => setStep(3)}
-          onPreview={previewStrategy}
-          packageDetails={packageDetails}
-          packageConfirmed={packageConfirmed}
-          strategyOptions={strategyOptions}
-        />
-      ) : step === 5 ? (
-        <ScreenFive
-          activeStrategy={activeStrategy}
-          confidence={confidence}
-          freeThreshold={freeThreshold}
-          heavyWarning={heavyWarning}
-          onApply={() => setStep(6)}
-          onEditAssumptions={() => setStep(2)}
-          preview={preview}
-          setFreeThreshold={setFreeThreshold}
-          setShippingRate={setShippingRate}
-          setSubtotal={setSubtotal}
-          shippingRate={shippingRate}
-          subtotal={subtotal}
-        />
-      ) : (
-        <ScreenSix
-          confidence={confidence}
-          freeThreshold={freeThreshold}
-          onUndo={() => setStep(5)}
-          packageConfirmed={packageConfirmed}
-          packageDetails={packageDetails}
-          shippingRate={shippingRate}
-        />
-      )}
-    </AdminShell>
+        {step === 1 ? (
+          <ScreenOne onStart={() => setStep(2)} />
+        ) : step === 2 ? (
+          <ScreenTwo
+            category={category}
+            confidence={confidence}
+            onAddPackage={() => setStep(3)}
+            onCategoryChange={handleCategoryChange}
+            onTemporary={() => {
+              setPackageConfirmed(false);
+              setStep(4);
+            }}
+          />
+        ) : step === 3 ? (
+          <ScreenThree
+            onBack={() => setStep(2)}
+            onConfirm={() => {
+              setPackageConfirmed(true);
+              setStep(4);
+            }}
+            onPackageChange={setPackageDetails}
+            onTemporary={() => {
+              setPackageConfirmed(false);
+              setStep(4);
+            }}
+            packageDetails={packageDetails}
+          />
+        ) : step === 4 ? (
+          <ScreenFour
+            category={category}
+            confidence={confidence}
+            heavyWarning={heavyWarning}
+            onBack={() => setStep(3)}
+            onPreview={previewStrategy}
+            packageDetails={packageDetails}
+            packageConfirmed={packageConfirmed}
+            strategyOptions={strategyOptions}
+          />
+        ) : step === 5 ? (
+          <ScreenFive
+            activeStrategy={activeStrategy}
+            confidence={confidence}
+            freeThreshold={freeThreshold}
+            heavyWarning={heavyWarning}
+            onApply={() => setStep(6)}
+            onEditAssumptions={() => setStep(2)}
+            preview={preview}
+            setFreeThreshold={setFreeThreshold}
+            setShippingRate={setShippingRate}
+            setSubtotal={setSubtotal}
+            shippingRate={shippingRate}
+            subtotal={subtotal}
+          />
+        ) : (
+          <ScreenSix
+            confidence={confidence}
+            freeThreshold={freeThreshold}
+            onUndo={() => setStep(5)}
+            packageConfirmed={packageConfirmed}
+            packageDetails={packageDetails}
+            shippingRate={shippingRate}
+          />
+        )}
+      </AdminShell>
+      <Link
+        className="fixed right-5 top-20 z-30 rounded-full border border-[#005C45] bg-[#005C45] px-4 py-2 text-sm font-semibold text-white shadow-lg hover:bg-[#004C3F]"
+        href="/slides"
+      >
+        Slides
+      </Link>
+    </>
   );
 }
 

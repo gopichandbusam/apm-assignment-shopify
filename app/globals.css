@@ -45,6 +45,85 @@ input[type="range"] {
   accent-color: var(--color-green);
 }
 
+.slide-copy {
+  animation: slide-copy-in 700ms ease both;
+}
+
+.slide-float {
+  animation: slide-float 4.8s ease-in-out infinite;
+}
+
+.slide-float-delayed {
+  animation: slide-float 5.2s ease-in-out 650ms infinite;
+}
+
+.slide-pulse {
+  animation: slide-pulse 2.8s ease-in-out infinite;
+}
+
+.slide-factor {
+  animation: slide-factor 2.4s ease-in-out infinite;
+}
+
+.slide-meter {
+  animation: slide-meter 3.2s ease-in-out infinite;
+}
+
+@keyframes slide-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slide-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes slide-factor {
+  0%,
+  100% {
+    border-color: #dadce0;
+    transform: translateY(0);
+  }
+  50% {
+    border-color: #95c9b4;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes slide-meter {
+  0%,
+  100% {
+    width: 34%;
+  }
+  50% {
+    width: 78%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
